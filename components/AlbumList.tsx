@@ -9,7 +9,7 @@ import GenreFilter from "./GenreFilter";
 const AlbumList = () => {
   const [albumList, setAlbumList] = useState<Album[]>(getAlbums);
   const [genreList, setGenreList] = useState<string[]>(getGenres);
-  const [loading, setLoading] = useState(true);
+
 
   const [filter, setFilter] = useState<string>("All");
 

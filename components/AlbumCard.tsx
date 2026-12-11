@@ -12,7 +12,7 @@ const AlbumCard = ({ title, artist, genre, image}: AlbumCardProp) => {
         <li className="flex flex-col items-center gap-3 rounded-sm border border-zinc-200 bg-white px-4 py-3" >
            <Image 
                       src={image}
-                      alt="The best Digimon ever."
+                      alt={title}
                       width={96}
                       height={96} 
                       className="h-20 w-20 rounded-sm"
