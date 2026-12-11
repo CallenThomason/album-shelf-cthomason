@@ -1,7 +1,7 @@
 "use client"
 import { getAlbums, getGenres } from "@/lib/album"
 import { Album } from "@/types/album";
-import { MouseEventHandler, useState } from "react"
+import {  useState } from "react"
 import AlbumCard from "./AlbumCard";
 import GenreFilter from "./GenreFilter";
 
@@ -11,19 +11,16 @@ const AlbumList = () => {
   const [genreList, setGenreList] = useState<string[]>(getGenres);
   const [loading, setLoading] = useState(true);
 
-  const [filter, setFilter] = useState<string>("all");
+  const [filter, setFilter] = useState<string>("All");
   
 
-  let filtered = albumList; 
+   let filtered: Album[] = []; 
   if (filter != "All") {
      filtered = albumList.filter((album) =>
       album.genre == filter
     );
   }
-  else{
-    filtered = albumList; 
-  }
-
+ 
 
   return (
     <div>
@@ -35,7 +32,7 @@ const AlbumList = () => {
         }
       </div>
       {
-        filter == "all" ?
+        filter == "All" ?
           (<ul className="grid grid-cols-3 gap-2">
             {
               albumList.map((album) => (
