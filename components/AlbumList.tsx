@@ -12,13 +12,17 @@ const AlbumList = () => {
   const [loading, setLoading] = useState(true);
 
   const [filter, setFilter] = useState<string>("all");
-  console.log(albumList);
+  
 
-let filtered: Album[] = albumList; 
-if(filter != "all"){
-   filtered = albumList.filter((album) =>
-    album.genre == filter
-  );
+  let filtered = albumList; 
+  if (filter != "All") {
+     filtered = albumList.filter((album) =>
+      album.genre == filter
+    );
+  }
+  else{
+    filtered = albumList; 
+  }
 
 
   return (
@@ -26,7 +30,7 @@ if(filter != "all"){
       <div className="flex gap-2 justify-center pt-3 pb-4">
         {
           genreList.map((genre) => (
-            <GenreFilter key={genre} genre={genre} setFilter={setFilter}/>
+            <GenreFilter key={genre} genre={genre} setFilter={setFilter} />
           ))
         }
       </div>
@@ -40,8 +44,7 @@ if(filter != "all"){
 
 
             }
-          </ul>) 
-          :
+          </ul>) :
           (
             <ul className="grid grid-cols-3 gap-2">
               {
@@ -57,5 +60,5 @@ if(filter != "all"){
     </div>
   )
 }
-}
+
 export default AlbumList  
